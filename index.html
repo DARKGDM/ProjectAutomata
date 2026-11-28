@@ -243,6 +243,228 @@ footer{
     line-height:1.6;
 }
 
+/* =========================================
+   ESTILOS DEL BOT DE GUÍA (AÑADIDO)
+   ========================================= */
+
+.bot-toggle-btn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#2563eb;
+    color:#ffffff;
+    border:2px solid #60a5fa;
+    box-shadow:0 0 20px rgba(37, 99, 235, 0.5);
+    cursor:pointer;
+    z-index:1100;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1.6rem;
+    transition:transform .3s, background .3s;
+}
+
+.bot-toggle-btn:hover{
+    background:#3b82f6;
+    transform:scale(1.08);
+}
+
+.bot-status-dot{
+    position:absolute;
+    top:2px;
+    right:2px;
+    width:13px;
+    height:13px;
+    background:#22c55e;
+    border:2px solid #030712;
+    border-radius:50%;
+}
+
+.bot-window{
+    position:fixed;
+    bottom:98px;
+    right:25px;
+    width:350px;
+    max-width:calc(100vw - 50px);
+    background:#071126;
+    border:1px solid #60a5fa;
+    border-radius:16px;
+    box-shadow:0 15px 40px rgba(0, 0, 0, 0.75);
+    z-index:1100;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    animation:botSlideUp .25s ease-out;
+}
+
+.bot-window.active{
+    display:flex;
+}
+
+@keyframes botSlideUp{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.bot-header{
+    background:#030712;
+    padding:14px 18px;
+    border-bottom:1px solid #1e293b;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.bot-header-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.bot-avatar{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#111c35;
+    border:1px solid #60a5fa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1rem;
+    color:#60a5fa;
+}
+
+.bot-title{
+    font-weight:bold;
+    color:#60a5fa;
+    font-size:0.95rem;
+}
+
+.bot-subtitle{
+    font-size:0.75rem;
+    color:#22c55e;
+}
+
+.bot-close{
+    background:none;
+    border:none;
+    color:#94a3b8;
+    font-size:1.3rem;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.bot-close:hover{
+    color:#ffffff;
+}
+
+.bot-messages{
+    padding:16px;
+    height:270px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    scrollbar-width:thin;
+    scrollbar-color:#223258 #071126;
+}
+
+.bot-msg{
+    max-width:85%;
+    padding:10px 14px;
+    border-radius:12px;
+    font-size:0.9rem;
+    line-height:1.5;
+}
+
+.bot-msg.assistant{
+    background:#111c35;
+    border:1px solid #223258;
+    color:#cbd5e1;
+    align-self:flex-start;
+    border-bottom-left-radius:2px;
+}
+
+.bot-msg.user{
+    background:#2563eb;
+    color:#ffffff;
+    align-self:flex-end;
+    border-bottom-right-radius:2px;
+}
+
+.bot-quick-actions{
+    padding:10px 14px;
+    background:#050c1d;
+    border-top:1px solid #1e293b;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.bot-chip{
+    background:#111c35;
+    color:#93c5fd;
+    border:1px solid #223258;
+    border-radius:20px;
+    padding:5px 11px;
+    font-size:0.78rem;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.bot-chip:hover{
+    border-color:#60a5fa;
+    background:#1e3a8a;
+    color:#ffffff;
+}
+
+.bot-input-area{
+    display:flex;
+    border-top:1px solid #1e293b;
+    background:#030712;
+    padding:8px;
+    gap:8px;
+}
+
+.bot-input{
+    flex:1;
+    background:#111c35;
+    border:1px solid #223258;
+    border-radius:8px;
+    padding:8px 12px;
+    color:#ffffff;
+    font-size:0.88rem;
+    outline:none;
+}
+
+.bot-input:focus{
+    border-color:#60a5fa;
+}
+
+.bot-send{
+    background:#2563eb;
+    color:#ffffff;
+    border:none;
+    border-radius:8px;
+    padding:0 14px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.bot-send:hover{
+    background:#3b82f6;
+}
+
 </style>
 
 </head>
@@ -415,6 +637,148 @@ Infraestructura web optimizada y despliegue autónomo independiente.
 
 </footer>
 
+<!-- =========================================
+     BOT DE GUÍA (AÑADIDO)
+     ========================================= -->
+
+<button class="bot-toggle-btn" id="botToggle" aria-label="Abrir guía de Project Automata" title="Guía del Portafolio">
+    🤖
+    <span class="bot-status-dot"></span>
+</button>
+
+<div class="bot-window" id="botWindow">
+    <div class="bot-header">
+        <div class="bot-header-info">
+            <div class="bot-avatar">🤖</div>
+            <div>
+                <div class="bot-title">Automata Guide Bot</div>
+                <div class="bot-subtitle">● En línea • Asistente de navegación</div>
+            </div>
+        </div>
+        <button class="bot-close" id="botClose" aria-label="Cerrar chat">&times;</button>
+    </div>
+
+    <div class="bot-messages" id="botMessages">
+        <div class="bot-msg assistant">
+            ¡Hola! Soy el asistente guía de <strong>Project Automata</strong>. Puedo explicarte de qué trata esta plataforma o llevarte directamente a la sección que te interese. ¿Por dónde empezamos?
+        </div>
+    </div>
+
+    <div class="bot-quick-actions">
+        <button class="bot-chip" data-action="about">¿Qué es Project Automata?</button>
+        <button class="bot-chip" data-action="tecnologias">Tecnologías</button>
+        <button class="bot-chip" data-action="objetivos">Objetivos</button>
+        <button class="bot-chip" data-action="autor">Sobre el Autor</button>
+    </div>
+
+    <form class="bot-input-area" id="botForm">
+        <input type="text" class="bot-input" id="botInput" placeholder="Escribe una consulta..." autocomplete="off">
+        <button type="submit" class="bot-send">Enviar</button>
+    </form>
+</div>
+
+<script>
+(function(){
+    const botToggle = document.getElementById('botToggle');
+    const botWindow = document.getElementById('botWindow');
+    const botClose = document.getElementById('botClose');
+    const botMessages = document.getElementById('botMessages');
+    const botForm = document.getElementById('botForm');
+    const botInput = document.getElementById('botInput');
+    const quickChips = document.querySelectorAll('.bot-chip');
+
+    // Abrir / Cerrar ventana del bot
+    botToggle.addEventListener('click', () => {
+        botWindow.classList.toggle('active');
+        if (botWindow.classList.contains('active')) {
+            botInput.focus();
+        }
+    });
+
+    botClose.addEventListener('click', () => {
+        botWindow.classList.remove('active');
+    });
+
+    // Función para agregar mensajes al chat
+    function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `bot-msg ${sender}`;
+        msgDiv.innerHTML = text;
+        botMessages.appendChild(msgDiv);
+        botMessages.scrollTop = botMessages.scrollHeight;
+    }
+
+    // Desplazamiento suave hacia secciones del portafolio
+    function goToSection(sectionId) {
+        const target = document.getElementById(sectionId);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // Base de conocimiento del guía
+    function processGuideResponse(query) {
+        const q = query.toLowerCase();
+
+        if (q.includes('proyecto') || q.includes('about') || q.includes('automata') || q.includes('qué es') || q.includes('que es')) {
+            goToSection('about');
+            return '<strong>Project Automata</strong> es una plataforma de experimentación tecnológica enfocada en rendimiento optimizado, estructuras limpias y hardware de recursos limitados. Te he llevado a la sección <em>Sobre el Proyecto</em>.';
+        }
+        if (q.includes('tecnolog') || q.includes('html') || q.includes('css') || q.includes('código') || q.includes('codigo')) {
+            goToSection('tecnologias');
+            return 'Este portafolio está construido con <strong>HTML5 Semántico</strong>, <strong>CSS3 con gradientes</strong>, control de versiones distribuido y arquitectura modular. Mira los detalles en <em>Tecnologías Utilizadas</em>.';
+        }
+        if (q.includes('objetivo') || q.includes('meta') || q.includes('propósito') || q.includes('proposito')) {
+            goToSection('objetivos');
+            return 'Los pilares de desarrollo son el diseño minimalista, el despliegue estático autónomo, la eficiencia en memoria y la innovación académica. Te desplacé a <em>Objetivos del Desarrollo</em>.';
+        }
+        if (q.includes('autor') || q.includes('jonathan') || q.includes('darkgdm') || q.includes('unefa') || q.includes('quien') || q.includes('quién')) {
+            goToSection('autor');
+            return 'El creador es <strong>Jonathan Santos (DARKGDM)</strong>, estudiante de Ingeniería en Sistemas y Computación en la UNEFA, especializado en optimización de sistemas y scripting avanzado. Aquí tienes su ficha.';
+        }
+        if (q.includes('inicio') || q.includes('arriba') || q.includes('subir')) {
+            goToSection('inicio');
+            return 'Volviendo al inicio de <strong>Project Automata</strong>.';
+        }
+        if (q.includes('hola') || q.includes('buenas') || q.includes('saludos')) {
+            return '¡Saludos! Usa los botones rápidos de abajo o pregúntame sobre el <strong>proyecto</strong>, las <strong>tecnologías</strong>, los <strong>objetivos</strong> o su <strong>autor</strong>.';
+        }
+
+        return 'Puedo guiarte por las secciones del portafolio: <strong>Sobre el Proyecto</strong>, <strong>Tecnologías</strong>, <strong>Objetivos</strong> o <strong>Autor</strong>. ¿Cuál te gustaría explorar?';
+    }
+
+    // Manejo de botones rápidos
+    quickChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const action = chip.getAttribute('data-action');
+            const label = chip.textContent;
+            addMessage(label, 'user');
+
+            setTimeout(() => {
+                const reply = processGuideResponse(action);
+                addMessage(reply, 'assistant');
+            }, 250);
+        });
+    });
+
+    // Manejo de escritura libre
+    botForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = botInput.value.trim();
+        if (!text) return;
+
+        addMessage(text, 'user');
+        botInput.value = '';
+
+        setTimeout(() => {
+            const reply = processGuideResponse(text);
+            addMessage(reply, 'assistant');
+        }, 300);
+    });
+})();
+</script>
+
 </body>
 
 </html>
+
